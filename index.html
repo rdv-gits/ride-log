@@ -88,20 +88,43 @@ pre,.scroll{overflow-x:auto}
 #rm{display:none}
 body.ridemode>*:not(#rm):not(script):not(dialog){display:none}
 body.ridemode{background:var(--con);color:var(--cink)}
-body.ridemode #rm{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100vh;height:100dvh;padding:10px;gap:8px;background:var(--con)}
-.rmtop{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--cmute)}
-.rmtop .chip{font-size:13px}
-.rmgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;min-height:0}
-.rmt{background:var(--con2);border-radius:12px;padding:8px 12px;display:grid;align-content:center;justify-items:start;min-height:0;overflow:hidden}
-.rmt span{font-size:clamp(12px,2.6vmin,18px);color:var(--cmute)}
-.rmt b{font:600 clamp(34px,17vmin,170px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-.rmt small{font-size:clamp(11px,2.4vmin,16px);color:var(--cmute)}
+body.ridemode #rm{display:grid;grid-template-rows:auto minmax(0,1.5fr) minmax(70px,1fr) auto auto;height:100vh;height:100dvh;padding:10px;gap:8px;background:var(--con)}
+.rmtop{display:flex;gap:6px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.seg{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;min-width:0}
+.seg b{font:600 clamp(20px,4.6vmin,34px)/1.05 "Barlow Condensed",sans-serif;color:var(--cink)}
+.seg b.push{color:var(--acc)}.seg b.rec{color:var(--cyan)}.seg b.done{color:#ffd27a}
+.seg em{font:600 clamp(20px,4.6vmin,34px)/1 "Barlow Condensed",sans-serif;font-style:normal;font-variant-numeric:tabular-nums;color:var(--cink)}
+.seg span{font-size:clamp(14px,2.8vmin,19px);color:#c9d1d8}
+.rmstat{display:flex;gap:4px 12px;font-size:13px;color:#aab4bd;flex-wrap:wrap}
+.rmstat .on{color:var(--cyan)}
+.rmgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-height:0}
+.rmt{background:var(--con2);border-radius:12px;padding:8px 12px;display:grid;align-content:center;gap:2px;min-height:0;overflow:hidden}
+.rmt .lab{font:600 clamp(15px,3.2vmin,24px)/1.1 Barlow,sans-serif;color:#e3e8ec}
+.rmt b{font:600 clamp(34px,13vmin,140px)/.95 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rmt b small{font-size:.3em;color:#aab4bd;margin-left:5px;font-weight:500;font-family:Barlow,sans-serif}
+.rmt .tg{font:600 clamp(13px,2.7vmin,20px)/1.15 Barlow,sans-serif;color:#aab4bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmt .tg.ok{color:var(--cyan)}.rmt .tg.lo,.rmt .tg.hi{color:#ffb020}
 #rmW{color:var(--acc)}#rmHr{color:var(--hr)}
-#rmCad.ok{color:var(--cyan)}#rmCad.lo{color:#ffb020}
-.rmctl{display:flex;gap:8px;flex-wrap:wrap}
-.rmctl button{min-height:40px;padding:0 14px;font-size:15px;background:var(--con2);color:var(--cink);border-color:#2c3238}
+#rmCad.ok{color:var(--cyan)}#rmCad.lo,#rmCad.hi{color:#ffb020}
+.rmchart{background:var(--con2);border-radius:12px;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:6px 10px 4px;gap:2px}
+.rmch-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:clamp(13px,2.4vmin,16px);color:#c9d1d8}
+.rmch-h button{min-height:34px;padding:0 12px;font-size:14px;background:#262b30;color:var(--cink);border-color:#353c43}
+.rmfig{position:relative;min-height:0}.rmfig svg{position:absolute;inset:0;width:100%;height:100%}
+.food{display:flex;align-items:center;gap:6px 14px;background:var(--con2);border-radius:12px;padding:8px 12px;flex-wrap:wrap}
+.food b{font:600 clamp(18px,3.6vmin,28px)/1.1 "Barlow Condensed",sans-serif;color:#ffd27a}
+.food .bar{flex:1 1 120px;height:10px;background:#2a3036;border-radius:6px;overflow:hidden;min-width:90px}
+.food .bar i{display:block;height:100%;background:#ffb020;border-radius:6px;transition:width .6s}
+.food span{font-size:clamp(13px,2.5vmin,17px);color:#c9d1d8}
+.rmctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rmctl button{min-height:42px;padding:0 14px;font-size:15px;background:var(--con2);color:var(--cink);border-color:#2c3238}
 .rmctl button.go{background:var(--acc);border-color:var(--acc);color:#fff}
-@media(max-aspect-ratio:3/4){.rmgrid{grid-template-columns:minmax(0,1fr)}}
+.rmctl label{font-size:15px;color:#c9d1d8;display:flex;gap:6px;align-items:center}
+.rmctl select,.rmctl input{min-height:42px;font-size:16px;background:var(--con2);color:var(--cink);border:1px solid #2c3238;border-radius:8px;width:auto;padding:0 8px}
+.rmctl input{width:5em}
+.rmctl .hide,#rm .hide{display:none}
+@media(max-aspect-ratio:5/4){.rmgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:480px){body.ridemode #rm{gap:5px;padding:6px;grid-template-rows:auto minmax(0,1.5fr) minmax(64px,1fr) auto auto}.rmstat,.food span,.rmch-h{display:none}.rmchart{grid-template-rows:minmax(0,1fr);padding:4px 8px}.food{padding:5px 10px}.rmctl button,.rmctl select,.rmctl input{min-height:36px;padding:0 10px;font-size:14px}.rmt{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.food .bar i{transition:none}}
 @media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.big{grid-column:1/-1;grid-row:auto}.fields{grid-template-columns:minmax(0,1fr)}.ctrl .state{margin-left:0;width:100%}
 table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
@@ -187,18 +210,26 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <div class="wrap"><div class="card" id="shPrev" style="margin-top:20px;display:none"></div></div></section>
 
 <section id="rm" aria-label="Ride mode">
-  <div class="rmtop"><span id="rmState">Ready</span><span id="rmBike" class="chip">Bike off</span><span id="rmHrSrc" class="chip">No heart rate</span><span>Cadence target 80–95</span></div>
-  <div class="rmgrid">
-    <div class="rmt"><span>Ride time</span><b id="rmT">0:00</b></div>
-    <div class="rmt"><span>Cadence <small>rpm</small></span><b id="rmCad">--</b></div>
-    <div class="rmt"><span>Power <small>watts</small></span><b id="rmW">--</b></div>
-    <div class="rmt"><span>Heart rate <small>bpm</small></span><b id="rmHr">--</b></div>
+  <div class="rmtop">
+    <div class="seg"><b id="segName">Free ride</b><em id="segLeft"></em><span id="segInfo">Pick a workout below to get targets.</span></div>
+    <div class="rmstat"><span id="rmState">Ready</span><span id="rmBike">Bike off</span><span id="rmHrSrc">No heart rate</span></div>
   </div>
+  <div class="rmgrid">
+    <div class="rmt"><span class="lab">Ride time</span><b id="rmT">0:00</b><span class="tg" id="rmTT">&nbsp;</span></div>
+    <div class="rmt"><span class="lab">Cadence</span><b><span id="rmCad">--</span><small>rpm</small></b><span class="tg" id="rmCadT">Target 80–95</span></div>
+    <div class="rmt"><span class="lab">Power</span><b><span id="rmW">--</span><small>W</small></b><span class="tg" id="rmWT">&nbsp;</span></div>
+    <div class="rmt"><span class="lab">Heart rate</span><b><span id="rmHr">--</span><small>bpm</small></b><span class="tg" id="rmHrT">&nbsp;</span></div>
+  </div>
+  <div class="rmchart"><div class="rmch-h"><span id="rmChTitle">Power</span><button id="rmMetric" type="button">Show cadence</button></div><div class="rmfig"><svg id="rmSvg" aria-label="Live chart with target band"></svg></div></div>
+  <div class="food"><b id="foodHead">Next up: a slice of bacon</b><div class="bar"><i id="foodBar" style="width:0%"></i></div><span id="foodNext"></span></div>
   <div class="rmctl">
     <button id="rmGo" class="go" type="button">Start ride</button>
     <button id="rmFin" type="button" disabled>Finish &amp; save</button>
+    <label class="pre">Workout <select id="rmWk"></select></label>
+    <label class="pre">Base watts <input id="rmBase" type="number" min="40" max="400" inputmode="numeric"></label>
     <button id="rmConn" type="button">Connect IC4</button>
-    <button id="rmConnHr" type="button">Connect heart rate</button>
+    <button id="rmConnHr" type="button">Connect HR</button>
+    <button id="rmSnd" type="button">Sound on</button>
     <button id="rmExit" type="button">Full view</button>
   </div>
 </section>
@@ -214,6 +245,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <dialog id="dlg"><form id="rf" method="dialog">
   <h2 id="dlgT">Ride</h2>
   <div class="fig dfig" id="dfigBox"><svg id="dsvg"></svg></div>
+  <p class="status" id="dlgFood"></p>
   <div class="fields">
     <label class="f">Start<input type="datetime-local" id="fStart" required></label>
     <label class="f">Duration (minutes)<input type="number" id="fDur" min="1" step="0.1" required></label>
@@ -301,7 +333,7 @@ function renderWeeks(){
 function renderTable(){
   const list=sorted();$('#emptyLog').style.display=list.length?'none':'';
   $('#tbl tbody').innerHTML=list.map(r=>{const d=new Date(r.start);const ds=dist(r.distKm);
-    return `<tr data-id="${esc(r.id)}" tabindex="0"><td>${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} <span class="src">${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span></td><td>${esc(fmtDur(r.durSec))}</td><td>${ds?esc(ds.toFixed(2)+' '+units):''}</td><td>${esc(n0(r.avgW))}</td><td>${esc(n0(r.avgCad))}</td><td>${esc(n0(r.avgHr))}</td><td>${esc(n0(r.maxHr))}</td><td>${esc(n0(r.kcal))}</td><td class="src">${esc(r.source||'')}</td></tr>`}).join('');
+    return `<tr data-id="${esc(r.id)}" tabindex="0"><td>${esc(d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))} <span class="src">${esc(d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}))}</span></td><td>${esc(fmtDur(r.durSec))}</td><td>${ds?esc(ds.toFixed(2)+' '+units):''}</td><td>${esc(n0(r.avgW))}</td><td>${esc(n0(r.avgCad))}</td><td>${esc(n0(r.avgHr))}</td><td>${esc(n0(r.maxHr))}</td><td>${esc(n0(r.kcal))}</td><td class="src">${esc((r.source||'')+(r.workout?' · '+r.workout:''))}</td></tr>`}).join('');
 }
 function drawPw(){
   const s=$('#pw'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
@@ -314,7 +346,7 @@ function drawPw(){
   const lab=[0,pts.length-1].map(i=>`<text x="${x(i)}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="${i?'end':'start'}">${esc(new Date(pts[i].start).toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</text>`).join('');
   s.innerHTML=g+`<path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5"/>`+pts.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.avgW)}" r="3.5" fill="var(--acc)"><title>${esc(Math.round(p.avgW)+' W')}</title></circle>`).join('')+lab;
 }
-function renderAll(){renderWeek();renderWeeks();renderTable();drawPw();document.querySelectorAll('.u').forEach(e=>e.textContent=units);document.querySelectorAll('.uh').forEach(e=>e.textContent=units==='mi'?'mph':'km/h')}
+function renderAll(){if(!LS.get('baseW',null)&&document.activeElement!==$('#rmBase'))$('#rmBase').value=suggestBase();renderWeek();renderWeeks();renderTable();drawPw();document.querySelectorAll('.u').forEach(e=>e.textContent=units);document.querySelectorAll('.uh').forEach(e=>e.textContent=units==='mi'?'mph':'km/h')}
 const roPw=new ResizeObserver(drawPw);roPw.observe($('#pw'));
 
 /* ---------- trace drawing (live + detail) ---------- */
@@ -330,9 +362,102 @@ function drawTrace(s,arr,span){
 
 /* ---------- live ride ---------- */
 const cur={w:null,cad:null,kmh:null,res:null,hrBike:null,hrDev:null};
-const R={running:false,paused:false,start:null,sec:0,trace:[],samples:[],wSum:0,wN:0,cadSum:0,hrSum:0,hrN:0,maxW:0,maxHr:0,kj:0,km:0};
+const R={running:false,paused:false,start:null,sec:0,trace:[],samples:[],hist:[],segIdx:-1,tN:0,tIn:0,wSum:0,wN:0,cadSum:0,hrSum:0,hrN:0,maxW:0,maxHr:0,kj:0,km:0};
 let bikeOn=false,hrOn=false,demo=null,wake=null,timer=null;
 const hrNow=()=>cur.hrDev??cur.hrBike;
+
+/* ---------- workouts, targets, food ---------- */
+const sg=(n,d,c0,c1,m,cue,k)=>({n,d,c:[c0,c1],m,cue,k});
+const WARM=sg('Warm-up',300,75,85,.75,'Easy spin, light resistance','');
+const COOL=sg('Cool-down',300,70,80,.6,'Turn resistance down and spin easy','');
+const rep=(n,a)=>Array.from({length:n},()=>a).flat();
+const WK={
+  free:{n:'Free ride (no targets)',s:[]},
+  steady:{n:'Steady (30 min)',s:[WARM,sg('Steady',1200,80,90,1,'Hold an effort you can talk through','rec'),COOL]},
+  int:{n:'Intervals 1:2 (28 min)',s:[WARM,...rep(6,[sg('Push',60,90,100,1.3,'Turn resistance up and spin fast','push'),sg('Recover',120,75,85,.8,'Ease off, keep pedaling','rec')]),COOL]},
+  climb:{n:'Climbs (30 min)',s:[WARM,...rep(3,[sg('Climb',240,60,70,1.25,'Heavy resistance, slow strong strokes','push'),sg('Easy',180,75,85,.75,'Resistance down, spin it out','rec')]),sg('Cool-down',240,70,80,.6,'Turn resistance down and spin easy','')]},
+  pyr:{n:'Pyramid (30 min)',s:[WARM,...[1,2,3,2,1].flatMap(m=>[sg('Push',m*60,88,98,1.25,'Resistance up, quick feet','push'),sg('Recover',120,75,85,.8,'Ease off, keep pedaling','rec')]),sg('Cool-down',240,70,80,.6,'Turn resistance down and spin easy','')]}
+};
+let wkKey=LS.get('wk','free');if(!WK[wkKey])wkKey='free';
+function suggestBase(){const ws=sorted().filter(r=>r.avgW).slice(0,3).map(r=>r.avgW);return ws.length?Math.round(ws.reduce((a,b)=>a+b,0)/ws.length/5)*5:120}
+const baseW=()=>LS.get('baseW',null)||suggestBase();
+const wkTotal=k=>WK[k].s.reduce((a,x)=>a+x.d,0);
+function segAt(s,k=wkKey){let t=0;const L=WK[k].s;for(let i=0;i<L.length;i++){if(s<t+L[i].d)return{seg:L[i],i,left:t+L[i].d-s,next:L[i+1]||null};t+=L[i].d}return null}
+function target(s){const x=segAt(s);if(!x)return null;const w=Math.round(baseW()*x.seg.m/5)*5;return{c:x.seg.c,w:[Math.round(w*.9),Math.round(w*1.1)],x}}
+const FOODS=[['slice of bacon','slices of bacon',45],['chocolate chip cookie','chocolate chip cookies',80],['brownie','brownies',130],['glazed donut','glazed donuts',240],['cheeseburger','cheeseburgers',300]];
+const fq=(n,f)=>n===1?'a '+f[0]:n+' '+f[1];
+function foodInfo(k){k=Math.max(0,Math.round(k||0));let e=null;for(const f of FOODS)if(k>=f[2])e=f;
+  let head,next,pct;
+  if(!e){const f=FOODS[0];head='Next up: a '+f[0];pct=k/f[2];next=(f[2]-k)+' kcal to go'}
+  else{const n=Math.floor(k/e[2]),i=FOODS.indexOf(e);head='You\'ve burned '+fq(n,e);
+    if(i<FOODS.length-1){const nf=FOODS[i+1];pct=k/nf[2];next=(nf[2]-k)+' kcal to a '+nf[0]}
+    else{pct=(k-n*e[2])/e[2];next=((n+1)*e[2]-k)+' kcal to cheeseburger #'+(n+1)}}
+  const alt=FOODS.filter(f=>f!==e&&k>=f[2]).reverse().slice(0,2).map(f=>fq(Math.floor(k/f[2]),f));
+  return{head,pct:Math.min(1,pct),next,alt,e,k}}
+function foodSummary(k){if(!k)return'';const f=foodInfo(k);if(!f.e)return k+' kcal';const n=Math.floor(k/f.e[2]);return k+' kcal ≈ '+fq(n,f.e)+(f.alt.length?', or '+f.alt.join(', '):'')}
+let snd=LS.get('snd',true),ac=null;
+function beep(fr=880,d=.15,v=.25){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}catch(e){}}
+let rmMet=LS.get('rmMet','w'),lastSummary='';
+function band(val,lo,hi){return val==null||!val?'':val<lo?'lo':val>hi?'hi':'ok'}
+function renderRm(){
+  const h=hrNow(),hasWk=WK[wkKey].s.length>0;
+  const nm=$('#segName'),lf=$('#segLeft'),inf=$('#segInfo');let tg=null;
+  if(R.running&&hasWk){const x=segAt(R.sec);tg=target(R.sec);
+    if(x){nm.textContent=x.seg.n;nm.className=x.seg.k;lf.textContent=fmtDur(x.left);inf.textContent=x.seg.cue+(x.next?' · Next: '+x.next.n:' · Last block')}
+    else{nm.textContent='Workout complete';nm.className='done';lf.textContent='';inf.textContent='Keep riding or tap Finish & save'}}
+  else if(R.running){nm.textContent='Free ride';nm.className='';lf.textContent='';inf.textContent='Recording. No targets.'}
+  else if(lastSummary){nm.textContent='Ride saved';nm.className='done';lf.textContent='';inf.textContent=lastSummary}
+  else if(hasWk){const L=WK[wkKey].s;nm.textContent=WK[wkKey].n;nm.className='';lf.textContent='';inf.textContent=L.filter(x=>x.k==='push').length+' hard blocks · base '+baseW()+' W · press Start'}
+  else{nm.textContent='Free ride';nm.className='';lf.textContent='';inf.textContent='Pick a workout below to get targets.'}
+  const c=cur.cad,cr=tg?tg.c:[80,95],cb=band(c,cr[0],cr[1]);
+  $('#rmCad').textContent=c!=null?Math.round(c):'--';$('#rmCad').className=cb;
+  const ct=$('#rmCadT');ct.textContent='Target '+cr[0]+'–'+cr[1];ct.className='tg '+cb;
+  $('#rmW').textContent=cur.w!=null?Math.round(cur.w):'--';
+  const wt=$('#rmWT');
+  if(tg){wt.textContent='Target '+tg.w[0]+'–'+tg.w[1];wt.className='tg '+band(cur.w,tg.w[0],tg.w[1])}
+  else{wt.textContent=R.wN?'Avg '+Math.round(R.wSum/R.wN):' ';wt.className='tg'}
+  $('#rmHr').textContent=h?Math.round(h):'--';
+  $('#rmHrT').textContent=R.hrN?'Avg '+Math.round(R.hrSum/R.hrN)+' · max '+Math.round(R.maxHr):' ';
+  $('#rmT').textContent=fmtDur(R.sec);
+  $('#rmTT').textContent=hasWk&&R.running?'of '+fmtDur(wkTotal(wkKey)):dist(R.km).toFixed(2)+' '+units;
+  const f=foodInfo(R.kj);$('#foodHead').textContent=f.head;$('#foodBar').style.width=(f.pct*100).toFixed(1)+'%';
+  $('#foodNext').textContent=f.next+(f.alt.length?' · or '+f.alt.join(', '):'');
+  document.querySelectorAll('#rm .pre').forEach(e=>e.classList.toggle('hide',R.running));
+  $('#rmConn').classList.toggle('hide',bikeOn);$('#rmConnHr').classList.toggle('hide',hrOn);
+}
+function drawRm(){
+  const s=$('#rmSvg'),W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const isW=rmMet==='w',col=isW?'var(--acc)':'var(--cyan)',k=isW?1:2;
+  const hasWk=WK[wkKey].s.length>0,run=R.running;
+  let pts=[],x0,x1,now,bands=[];
+  if(run){now=R.sec;x0=now-120;x1=now+(hasWk?60:0);pts=R.hist.filter(p=>p[0]>=x0).map(p=>[p[0],p[k]]);
+    let prev=null;for(let t=Math.max(0,x0);t<=x1;t++){const g=hasWk?target(t):(isW?null:{c:[80,95]});const r=g?(isW?g.w:g.c):null;
+      const key=r?r.join('-'):'';if(prev&&prev.key===key){prev.t1=t}else{prev={key,t0:t,t1:t,r};bands.push(prev)}}}
+  else{const tr=R.trace.slice(-120);now=tr.length;x0=now-120;x1=now;pts=tr.map((p,i)=>[i+1,p[k]]);if(!isW)bands=[{t0:x0,t1:x1,r:[80,95]}]}
+  const vals=pts.map(p=>p[1]).filter(v=>v!=null),bh=bands.filter(b=>b.r).map(b=>b.r[1]);
+  const lo=isW?0:40,hi=isW?Math.max(200,...vals.map(v=>v*1.15),...bh.map(v=>v*1.15)):Math.max(120,...vals.map(v=>v+5));
+  const X=t=>(H>=80?36:6)+(W-(H>=80?42:12))*(t-x0)/Math.max(1,x1-x0),Y=v=>H-4-(H-8)*(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo);
+  let o='';
+  const step=isW?(hi>300?100:50):20;
+  if(H>=80)for(let v=Math.ceil(lo/step)*step+(isW?step:0);v<hi;v+=step)o+=`<line x1="34" x2="${W-6}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#2c3238"/><text x="6" y="${(Y(v)+4).toFixed(1)}" font-size="12" fill="#8e99a2">${v}</text>`;
+  for(const b of bands)if(b.r){const bx=X(b.t0),bw=Math.max(1,X(b.t1+1)-X(b.t0)),y1=Y(b.r[1]),y0=Y(b.r[0]);
+    o+=`<rect x="${bx.toFixed(1)}" y="${y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2,y0-y1).toFixed(1)}" fill="${col}" opacity=".3"/><line x1="${bx.toFixed(1)}" x2="${(bx+bw).toFixed(1)}" y1="${y1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${col}" opacity=".7"/><line x1="${bx.toFixed(1)}" x2="${(bx+bw).toFixed(1)}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke="${col}" opacity=".7"/>`}
+  let d='',pen=false;for(const p of pts){if(p[1]==null){pen=false;continue}d+=(pen?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1);pen=true}
+  o+=`<path d="${d}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`;
+  if(run&&hasWk)o+=`<line x1="${X(now)}" x2="${X(now)}" y1="2" y2="${H-2}" stroke="#c9d1d8" stroke-dasharray="4 4"/><text x="${X(now)+5}" y="15" font-size="13" fill="#c9d1d8">now</text><text x="${W-8}" y="15" font-size="13" fill="#c9d1d8" text-anchor="end">next 1 min</text>`;
+  if(!vals.length)o+=`<text x="${W/2}" y="${H/2+5}" font-size="14" fill="#aab4bd" text-anchor="middle">${isW?'Power':'Cadence'} will trace here as you ride${hasWk?', with your target band':''}</text>`;
+  s.innerHTML=o;
+}
+const roRm=new ResizeObserver(drawRm);roRm.observe($('#rmSvg'));
+$('#rmWk').innerHTML=Object.entries(WK).map(([k,v])=>`<option value="${k}">${esc(v.n)}</option>`).join('');
+$('#rmWk').value=wkKey;$('#rmWk').onchange=e=>{wkKey=e.target.value;LS.set('wk',wkKey);lastSummary='';renderRm();drawRm()};
+$('#rmBase').value=baseW();
+$('#rmBase').onchange=e=>{const v=Math.round(num(e.target.value)||0);if(v>=40&&v<=400){LS.set('baseW',v)}else{LS.set('baseW',null);e.target.value=baseW()}renderRm();drawRm()};
+$('#rmSnd').textContent=snd?'Sound on':'Sound off';
+$('#rmSnd').onclick=()=>{snd=!snd;LS.set('snd',snd);$('#rmSnd').textContent=snd?'Sound on':'Sound off';if(snd)beep(880,.12)};
+$('#rmMetric').onclick=()=>{rmMet=rmMet==='w'?'c':'w';LS.set('rmMet',rmMet);$('#rmMetric').textContent=rmMet==='w'?'Show cadence':'Show power';$('#rmChTitle').textContent=rmMet==='w'?'Power':'Cadence';drawRm()};
+$('#rmMetric').textContent=rmMet==='w'?'Show cadence':'Show power';$('#rmChTitle').textContent=rmMet==='w'?'Power':'Cadence';
+
 function setChip(id,on,text){const c=$(id);c.classList.toggle('on',on);c.querySelector('span').textContent=text;
   const m=id==='#cBike'?$('#rmBike'):$('#rmHrSrc');if(m){m.textContent=text;m.classList.toggle('on',on)}}
 function note(t){$('#btNote').textContent=t}
@@ -345,11 +470,7 @@ function show(){
   $('#vK').firstChild.nodeValue=Math.round(R.kj);
   const sp=cur.kmh!=null?(units==='mi'?cur.kmh*KM:cur.kmh).toFixed(1):'--';
   $('#vS').firstChild.nodeValue=sp+(cur.res!=null?' · '+cur.res:'');
-  $('#rmT').textContent=fmtDur(R.sec);
-  $('#rmW').textContent=cur.w!=null?Math.round(cur.w):'--';
-  $('#rmHr').textContent=h?Math.round(h):'--';
-  const cd=$('#rmCad');cd.textContent=cur.cad!=null?Math.round(cur.cad):'--';
-  cd.className=cur.cad==null||cur.cad===0?'':cur.cad>=80&&cur.cad<=100?'ok':cur.cad<75?'lo':'';
+  renderRm();
 }
 function tick(){
   const h=hrNow(),moving=(cur.cad||0)>0||(!bikeOn&&!demo);
@@ -360,11 +481,17 @@ function tick(){
     if(h){R.hrSum+=h;R.hrN++;R.maxHr=Math.max(R.maxHr,h)}
     if(cur.kmh)R.km+=cur.kmh/3600;
     if(R.sec%5===0)R.samples.push([R.sec,cur.w==null?null:Math.round(cur.w),cur.cad==null?null:Math.round(cur.cad),h?Math.round(h):null]);
+    R.hist.push([R.sec,cur.w,cur.cad]);if(R.hist.length>200)R.hist.shift();
+    if(WK[wkKey].s.length){const x=segAt(R.sec),g=target(R.sec);
+      if(g){R.tN++;if(cur.cad>=g.c[0]&&cur.cad<=g.c[1])R.tIn++}
+      const idx=x?x.i:-2;
+      if(idx!==R.segIdx){if(x&&x.seg.k==='push'){beep(660,.18);setTimeout(()=>beep(990,.4),220)}else{beep(880,.18);setTimeout(()=>beep(587,.4),220)}R.segIdx=idx}
+      else if(x&&x.left<=3&&x.left>=1)beep(520,.08,.15)}
   }
   R.trace.push([Date.now()/1000,cur.w,cur.cad,h]);if(R.trace.length>320)R.trace.shift();
   $('#rmState').textContent=R.running?(R.paused?'Paused':moving?'Recording':'Waiting for pedaling'):'Ready';
   $('#state').textContent=R.running?(R.paused?'Paused.':moving?'Riding. Recording.':'Waiting for you to pedal…'):(bikeOn||demo?'Connected. Press Start when you\'re ready.':'Ready. Pedal time only counts while cadence is above zero.');
-  show();drawTrace($('#trace'),R.trace,300);
+  show();drawTrace($('#trace'),R.trace,300);if(document.body.classList.contains('ridemode'))drawRm();
 }
 timer=setInterval(tick,1000);
 const roT=new ResizeObserver(()=>drawTrace($('#trace'),R.trace,300));roT.observe($('#trace'));
@@ -416,22 +543,24 @@ async function connectHr(){
   }catch(e){btErr(e)}
 }
 async function tryWake(){try{if('wakeLock' in navigator&&!wake)wake=await navigator.wakeLock.request('screen')}catch(e){}}
-function resetRide(){Object.assign(R,{running:false,paused:false,start:null,sec:0,samples:[],wSum:0,wN:0,cadSum:0,hrSum:0,hrN:0,maxW:0,maxHr:0,kj:0,km:0});btns()}
+function resetRide(){Object.assign(R,{running:false,paused:false,start:null,sec:0,samples:[],hist:[],segIdx:-1,tN:0,tIn:0,wSum:0,wN:0,cadSum:0,hrSum:0,hrN:0,maxW:0,maxHr:0,kj:0,km:0});btns()}
 function btns(){$('#bStart').disabled=R.running;$('#bPause').disabled=!R.running;$('#bFinish').disabled=!R.running;$('#bDiscard').disabled=!R.running;$('#bPause').textContent=R.paused?'Resume':'Pause';
   $('#rmGo').textContent=!R.running?'Start ride':R.paused?'Resume':'Pause';$('#rmFin').disabled=!R.running}
-$('#bStart').onclick=()=>{resetRide();R.running=true;R.start=new Date();btns();tryWake()};
+$('#bStart').onclick=()=>{resetRide();lastSummary='';R.running=true;R.start=new Date();btns();tryWake();beep(880,.1,.12)};
 $('#bPause').onclick=()=>{R.paused=!R.paused;btns()};
 let discardArm=false;
 $('#bDiscard').onclick=()=>{if(!discardArm){discardArm=true;$('#bDiscard').textContent='Tap again to discard';setTimeout(()=>{discardArm=false;$('#bDiscard').textContent='Discard'},3000);return}discardArm=false;$('#bDiscard').textContent='Discard';resetRide()};
 $('#bFinish').onclick=async()=>{
   if(R.sec<30){$('#state').textContent='Under 30 seconds of pedaling. Keep going or discard.';return}
   const r={id:newId(),start:R.start.toISOString(),durSec:R.sec,distKm:R.km?+R.km.toFixed(3):null,avgW:R.wN?+(R.wSum/R.wN).toFixed(1):null,maxW:R.maxW||null,avgCad:R.sec?+(R.cadSum/R.sec).toFixed(1):null,avgHr:R.hrN?+(R.hrSum/R.hrN).toFixed(1):null,maxHr:R.maxHr||null,kcal:R.kj?Math.round(R.kj):null,source:demo?'Demo':'IC4 live',notes:'',samples:R.samples};
-  resetRide();await save(r);$('#state').textContent='Ride saved.';
+  if(WK[wkKey].s.length){r.workout=WK[wkKey].n;if(R.tN)r.inTarget=Math.round(R.tIn/R.tN*100)}
+  lastSummary=(r.kcal?foodSummary(r.kcal)+'. ':'')+(r.inTarget!=null?r.inTarget+'% of the workout on cadence target.':'');
+  resetRide();await save(r);$('#state').textContent='Ride saved. '+lastSummary;renderRm();
 };
 $('#bBike').onclick=connectBike;$('#bHr').onclick=connectHr;
 $('#rmConn').onclick=connectBike;$('#rmConnHr').onclick=connectHr;
 $('#rmGo').onclick=()=>{if(!R.running)$('#bStart').click();else $('#bPause').click()};
-$('#rmFin').onclick=()=>{$('#bFinish').click();if(!R.running)$('#rmState').textContent='Ride saved'};
+$('#rmFin').onclick=()=>$('#bFinish').click();
 function rideMode(on){document.body.classList.toggle('ridemode',on);LS.set('rideMode',on);
   try{history.replaceState(null,'',on?'#ride':location.pathname+location.search)}catch(e){}
   if(on)tryWake();requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}
@@ -457,6 +586,7 @@ function openRide(r){
   $('#fDist').value=r&&r.distKm!=null?dist(r.distKm).toFixed(2):'';
   $('#fW').value=r?n0(r.avgW):'';$('#fCad').value=r?n0(r.avgCad):'';$('#fK').value=r?n0(r.kcal):'';
   $('#fHr').value=r?n0(r.avgHr):'';$('#fMhr').value=r?n0(r.maxHr):'';$('#fNotes').value=r?r.notes||'':'';
+  $('#dlgFood').textContent=r?[r.kcal?foodSummary(r.kcal):'',r.workout||'',r.inTarget!=null?r.inTarget+'% on cadence target':''].filter(Boolean).join(' · '):'';
   const has=r&&r.samples&&r.samples.length>1;$('#dfigBox').style.display=has?'':'none';
   $('#dlg').showModal();if(has)requestAnimationFrame(()=>drawTrace($('#dsvg'),r.samples,0));
 }
@@ -503,6 +633,8 @@ $('#pf').addEventListener('submit',async e=>{
     if(rides.some(x=>x.id===r.id)){skip++;continue}
     const c={id:String(r.id),start:String(r.start),durSec:num(r.durSec)||0,distKm:num(r.distKm),avgW:num(r.avgW),maxW:num(r.maxW),avgCad:num(r.avgCad),avgHr:num(r.avgHr),maxHr:num(r.maxHr),kcal:num(r.kcal),source:String(r.source||'Imported').slice(0,60),notes:String(r.notes||'').slice(0,500)};
     if(r.shKey)c.shKey=String(r.shKey).slice(0,60);
+    if(r.workout)c.workout=String(r.workout).slice(0,60);
+    if(num(r.inTarget)!=null)c.inTarget=num(r.inTarget);
     if(Array.isArray(r.samples))c.samples=r.samples.filter(Array.isArray).slice(0,3000).map(s=>s.slice(0,4).map(v=>v==null?null:num(v)));
     await save(c);add++;
   }
