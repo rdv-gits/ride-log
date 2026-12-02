@@ -181,10 +181,12 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
       <button id="bCsv" type="button">Copy as CSV</button>
       <button id="bCopyR" type="button">Copy rides</button>
       <button id="bPasteR" type="button">Paste rides</button>
+      <button id="bSync" type="button">Send rides now</button>
     </div></div>
   <div class="scroll"><table class="stack" id="tbl"><thead><tr><th>Date</th><th>Time</th><th>Distance</th><th>Avg W</th><th>Cadence</th><th>Avg HR</th><th>Max HR</th><th>kcal</th><th>Source</th></tr></thead><tbody></tbody></table></div>
   <p class="empty" id="emptyLog">No rides yet. Connect the bike and start a ride, log one by hand, or import from Samsung Health below.</p>
   <p class="status" id="sync"></p>
+  <p class="status" id="autoSync"></p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap grid2">
@@ -307,7 +309,7 @@ rides=LS.get('rides',[]);
     rides=s.docs.map(d=>({...d.data(),id:d.id})).filter(r=>r.start);
     if(first&&!s.metadata.fromCache){first=false;
       const miss=local.filter(l=>!rides.some(r=>r.id===l.id));
-      (async()=>{for(const r of miss){try{await col.doc(r.id).set(r)}catch(e){}}if(miss.length)LS.set('rides',[])})();
+      (async()=>{for(const r of miss){try{await col.doc(r.id).set(r)}catch(e){}}if(miss.length)LS.set('rides',[]);setTimeout(pullSheet,300)})();
     }
     renderAll();
   },e=>{clearTimeout(t);dbOn=false;$('#sync').textContent='Account storage stopped ('+e.code+'). Saving in this browser instead.'});
@@ -555,7 +557,7 @@ $('#bFinish').onclick=async()=>{
   const r={id:newId(),start:R.start.toISOString(),durSec:R.sec,distKm:R.km?+R.km.toFixed(3):null,avgW:R.wN?+(R.wSum/R.wN).toFixed(1):null,maxW:R.maxW||null,avgCad:R.sec?+(R.cadSum/R.sec).toFixed(1):null,avgHr:R.hrN?+(R.hrSum/R.hrN).toFixed(1):null,maxHr:R.maxHr||null,kcal:R.kj?Math.round(R.kj):null,source:demo?'Demo':'IC4 live',notes:'',samples:R.samples};
   if(WK[wkKey].s.length){r.workout=WK[wkKey].n;if(R.tN)r.inTarget=Math.round(R.tIn/R.tN*100)}
   lastSummary=(r.kcal?foodSummary(r.kcal)+'. ':'')+(r.inTarget!=null?r.inTarget+'% of the workout on cadence target.':'');
-  resetRide();await save(r);$('#state').textContent='Ride saved. '+lastSummary;renderRm();
+  resetRide();await save(r);$('#state').textContent='Ride saved. '+lastSummary;renderRm();pushRides();
 };
 $('#bBike').onclick=connectBike;$('#bHr').onclick=connectHr;
 $('#rmConn').onclick=connectBike;$('#rmConnHr').onclick=connectHr;
@@ -615,6 +617,15 @@ $('#bCsv').onclick=async()=>{
   setTimeout(()=>$('#bCsv').textContent='Copy as CSV',2000);
 };
 
+function cleanRide(r){
+  if(!r||typeof r!=='object'||!r.start||!r.id||!/^[A-Za-z0-9_-]{1,60}$/.test(String(r.id)))return null;
+    const c={id:String(r.id),start:String(r.start),durSec:num(r.durSec)||0,distKm:num(r.distKm),avgW:num(r.avgW),maxW:num(r.maxW),avgCad:num(r.avgCad),avgHr:num(r.avgHr),maxHr:num(r.maxHr),kcal:num(r.kcal),source:String(r.source||'Imported').slice(0,60),notes:String(r.notes||'').slice(0,500)};
+    if(r.shKey)c.shKey=String(r.shKey).slice(0,60);
+    if(r.workout)c.workout=String(r.workout).slice(0,60);
+    if(num(r.inTarget)!=null)c.inTarget=num(r.inTarget);
+    if(Array.isArray(r.samples))c.samples=r.samples.filter(Array.isArray).slice(0,3000).map(s=>s.slice(0,4).map(v=>v==null?null:num(v)));
+  return c;
+}
 $('#bCopyR').onclick=async()=>{
   const txt='RIDELOG1'+JSON.stringify(sorted());
   try{await navigator.clipboard.writeText(txt);$('#bCopyR').textContent='Copied '+rides.length+' rides'}catch(e){$('#bCopyR').textContent='Copy blocked'}
@@ -629,13 +640,7 @@ $('#pf').addEventListener('submit',async e=>{
   if(!Array.isArray(list)){$('#pMsg').textContent='That text could not be read.';return}
   let add=0,skip=0;
   for(const r of list){
-    if(!r||typeof r!=='object'||!r.start||!r.id||!/^[A-Za-z0-9_-]{1,60}$/.test(String(r.id))){skip++;continue}
-    if(rides.some(x=>x.id===r.id)){skip++;continue}
-    const c={id:String(r.id),start:String(r.start),durSec:num(r.durSec)||0,distKm:num(r.distKm),avgW:num(r.avgW),maxW:num(r.maxW),avgCad:num(r.avgCad),avgHr:num(r.avgHr),maxHr:num(r.maxHr),kcal:num(r.kcal),source:String(r.source||'Imported').slice(0,60),notes:String(r.notes||'').slice(0,500)};
-    if(r.shKey)c.shKey=String(r.shKey).slice(0,60);
-    if(r.workout)c.workout=String(r.workout).slice(0,60);
-    if(num(r.inTarget)!=null)c.inTarget=num(r.inTarget);
-    if(Array.isArray(r.samples))c.samples=r.samples.filter(Array.isArray).slice(0,3000).map(s=>s.slice(0,4).map(v=>v==null?null:num(v)));
+    const c=cleanRide(r);if(!c||rides.some(x=>x.id===c.id)){skip++;continue}
     await save(c);add++;
   }
   $('#pMsg').textContent=`Added ${add} rides${skip?`, skipped ${skip} you already had`:''}.`;
@@ -674,6 +679,56 @@ $('#shFile').addEventListener('change',async e=>{
   };
   e.target.value='';
 });
+
+
+/* ---------- auto-send (tablet) and auto-import (Claude) ---------- */
+const SHEET_ID='';
+const inClaude=!!window.claude;
+(function readSetup(){try{const q=new URLSearchParams(location.search).get('sync');if(!q)return;
+  const o=JSON.parse(atob(q.replace(/-/g,'+').replace(/_/g,'/')));
+  if(o&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(o.u)&&typeof o.k==='string'){LS.set('syncUrl',o.u);LS.set('syncKey',o.k);LS.set('syncJustSet',true)}
+  history.replaceState(null,'',location.pathname+location.hash)}catch(e){}})();
+let syncing=false;
+const sentSet=()=>new Set(LS.get('syncedIds',[]));
+const waiting=()=>{const d=sentSet();return rides.filter(r=>!d.has(r.id)&&r.source!=='Demo')};
+function renderSync(msg){const el=$('#autoSync');
+  if(inClaude){el.textContent=msg||'Rides sent from your tablet are added here automatically when this page opens.';return}
+  if(!LS.get('syncUrl','')){el.textContent='Auto-send is not set up on this device yet.';return}
+  const n=waiting().length,at=LS.get('syncAt',0);
+  el.textContent=(msg?msg+' · ':'')+(n?n+' waiting to send':'All rides sent to your Claude log')+(at?' · last sent '+new Date(at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'');}
+async function pushRides(){
+  const u=LS.get('syncUrl',''),k=LS.get('syncKey','');if(inClaude||!u||!k){renderSync();return}
+  const todo=waiting();if(!todo.length){renderSync();return}
+  if(syncing)return;syncing=true;renderSync('Sending '+todo.length+'…');
+  try{const res=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:k,rides:todo})});
+    const j=await res.json();if(!j.ok)throw new Error(j.error||'not accepted');
+    const d=sentSet();(j.have||[]).forEach(id=>d.add(String(id)));LS.set('syncedIds',[...d]);LS.set('syncAt',Date.now());
+    if(lastSummary&&!R.running){lastSummary+=' Sent to your Claude log.';renderRm()}
+    renderSync(todo.length+' sent')}
+  catch(e){renderSync('Couldn\'t send yet ('+(e.message||'network')+'), will retry')}
+  finally{syncing=false}}
+function findValues(p){if(!p)return null;if(typeof p==='string'){try{return findValues(JSON.parse(p))}catch(e){return null}}
+  if(Array.isArray(p.values))return p.values;
+  for(const k of Object.keys(p)){const v=p[k];if(v&&typeof v==='object'){const f=findValues(v);if(f)return f}else if(typeof v==='string'&&v.includes('"values"')){const f=findValues(v);if(f)return f}}return null}
+let lastPull=0;
+async function pullSheet(){
+  if(!inClaude||!dbOn||Date.now()-lastPull<30000)return;lastPull=Date.now();
+  try{const mcp=await claude.use('mcp');if(!mcp)return;
+    const input={spreadsheetId:SHEET_ID,range:'Sheet1!A2:N3000'};let p;
+    if(typeof mcp.server==='function'){const g=await mcp.server('Google Sheets');p=await g.get_values(input)}
+    else{const r=await mcp.callTool('Google Sheets','get_values',input);p=r&&r.payload!==undefined?r.payload:r}
+    const vals=findValues(p)||[];let add=0;
+    for(const row of vals){if(!row||!row[13])continue;let r;try{r=JSON.parse(row[13])}catch(e){continue}
+      const c=cleanRide(r);if(!c||rides.some(x=>x.id===c.id))continue;await save(c);add++}
+    renderSync(add?'Added '+add+' new ride'+(add>1?'s':'')+' from your tablet.':'Up to date with your tablet.')}
+  catch(e){renderSync('Couldn\'t check your ride sheet ('+(e&&(e.code||e.message)||'error')+').')}}
+if(inClaude)$('#bSync').textContent='Check for new rides';
+$('#bSync').onclick=()=>{if(inClaude){lastPull=0;pullSheet()}else pushRides()};
+window.addEventListener('online',()=>pushRides());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){inClaude?pullSheet():pushRides()}});
+if(LS.get('syncJustSet',false)){LS.set('syncJustSet',false);setTimeout(()=>renderSync('Auto-send is set up'),50)}
+setTimeout(()=>{inClaude?pullSheet():pushRides()},2500);
+renderSync();
 
 renderAll();show();btns();
 }
