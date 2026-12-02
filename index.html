@@ -298,7 +298,7 @@ rides=LS.get('rides',[]);
   const C=window.claude;
   const db=C&&C.use?await C.use('db'):null;const user=C&&C.use?await C.use('user'):null;
   const uid=user?await user.id():null;
-  if(!db||!uid){$('#sync').textContent=C?'Saving in this browser only (account storage is not available in this view).':'Saving on this phone. Use "Copy rides" below, then "Paste rides" in your Claude ride log, to keep everything in one place.';return}
+  if(!db||!uid){$('#sync').textContent=C?'Saving in this browser only (account storage is not available in this view).':(LS.get('syncUrl','')?'Saving on this device. Finished rides are sent to your Claude log automatically.':'Saving on this device. Use "Copy rides", then "Paste rides" in your Claude ride log, to keep everything in one place.');return}
   col=db.collection('data/users/'+uid);dbOn=true;
   const local=rides.slice();
   $('#sync').textContent='Loading your rides…';
