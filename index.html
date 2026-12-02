@@ -384,17 +384,17 @@ const baseW=()=>LS.get('baseW',null)||suggestBase();
 const wkTotal=k=>WK[k].s.reduce((a,x)=>a+x.d,0);
 function segAt(s,k=wkKey){let t=0;const L=WK[k].s;for(let i=0;i<L.length;i++){if(s<t+L[i].d)return{seg:L[i],i,left:t+L[i].d-s,next:L[i+1]||null};t+=L[i].d}return null}
 function target(s){const x=segAt(s);if(!x)return null;const w=Math.round(baseW()*x.seg.m/5)*5;return{c:x.seg.c,w:[Math.round(w*.9),Math.round(w*1.1)],x}}
-const FOODS=[['slice of bacon','slices of bacon',45],['chocolate chip cookie','chocolate chip cookies',80],['brownie','brownies',130],['glazed donut','glazed donuts',240],['cheeseburger','cheeseburgers',300]];
-const fq=(n,f)=>n===1?'a '+f[0]:n+' '+f[1];
+const FOODS=[['slice of bacon','slices of bacon',45,'\u{1F953}'],['chocolate chip cookie','chocolate chip cookies',80,'\u{1F36A}'],['brownie','brownies',130,'\u{1F36B}'],['glazed donut','glazed donuts',240,'\u{1F369}'],['cheeseburger','cheeseburgers',300,'\u{1F354}']];
+const fq=(n,f)=>(n===1?'a '+f[0]:n+' '+f[1])+' '+f[3];
 function foodInfo(k){k=Math.max(0,Math.round(k||0));let e=null;for(const f of FOODS)if(k>=f[2])e=f;
   let head,next,pct;
-  if(!e){const f=FOODS[0];head='Next up: a '+f[0];pct=k/f[2];next=(f[2]-k)+' kcal to go'}
-  else{const n=Math.floor(k/e[2]),i=FOODS.indexOf(e);head='You\'ve burned '+fq(n,e);
-    if(i<FOODS.length-1){const nf=FOODS[i+1];pct=k/nf[2];next=(nf[2]-k)+' kcal to a '+nf[0]}
-    else{pct=(k-n*e[2])/e[2];next=((n+1)*e[2]-k)+' kcal to cheeseburger #'+(n+1)}}
+  if(!e){const f=FOODS[0];head='Next up: a '+f[0]+' '+f[3];pct=k/f[2];next=(f[2]-k)+' kcal to go'}
+  else{const n=Math.floor(k/e[2]),i=FOODS.indexOf(e);head=e[3].repeat(Math.min(n,5))+' You\'ve burned '+(n===1?'a '+e[0]:n+' '+e[1]);
+    if(i<FOODS.length-1){const nf=FOODS[i+1];pct=k/nf[2];next=(nf[2]-k)+' kcal to a '+nf[0]+' '+nf[3]}
+    else{pct=(k-n*e[2])/e[2];next=((n+1)*e[2]-k)+' kcal to cheeseburger #'+(n+1)+' '+e[3]}}
   const alt=FOODS.filter(f=>f!==e&&k>=f[2]).reverse().slice(0,2).map(f=>fq(Math.floor(k/f[2]),f));
   return{head,pct:Math.min(1,pct),next,alt,e,k}}
-function foodSummary(k){if(!k)return'';const f=foodInfo(k);if(!f.e)return k+' kcal';const n=Math.floor(k/f.e[2]);return k+' kcal ≈ '+fq(n,f.e)+(f.alt.length?', or '+f.alt.join(', '):'')}
+function foodSummary(k){if(!k)return'';const f=foodInfo(k);if(!f.e)return k+' kcal';const n=Math.floor(k/f.e[2]);return k+' kcal ≈ '+fq(n,f.e)+(f.alt.length?', or '+f.alt.join(' or '):'')}
 let snd=LS.get('snd',true),ac=null;
 function beep(fr=880,d=.15,v=.25){if(!snd)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=fr;o.connect(g);g.connect(ac.destination);const t=ac.currentTime;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d+.05)}catch(e){}}
 let rmMet=LS.get('rmMet','w'),lastSummary='';
@@ -421,7 +421,7 @@ function renderRm(){
   $('#rmT').textContent=fmtDur(R.sec);
   $('#rmTT').textContent=hasWk&&R.running?'of '+fmtDur(wkTotal(wkKey)):dist(R.km).toFixed(2)+' '+units;
   const f=foodInfo(R.kj);$('#foodHead').textContent=f.head;$('#foodBar').style.width=(f.pct*100).toFixed(1)+'%';
-  $('#foodNext').textContent=f.next+(f.alt.length?' · or '+f.alt.join(', '):'');
+  $('#foodNext').textContent=f.next+(f.alt.length?' · or '+f.alt.join(' or '):'');
   document.querySelectorAll('#rm .pre').forEach(e=>e.classList.toggle('hide',R.running));
   $('#rmConn').classList.toggle('hide',bikeOn);$('#rmConnHr').classList.toggle('hide',hrOn);
 }
